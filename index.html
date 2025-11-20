@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HANZ GAME</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #1e1e2f 0%, #0f0c29 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scroll-container {
+      width: 100%;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00dbde, #0099ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+      margin: 20px 0 40px;
+      text-align: center;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00dbde; }
+      to { text-shadow: 0 0 20px #0099ff; }
+    }
+
+    .btn {
+      padding: 16px 40px;
+      margin: 10px 0;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid #00dbde;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+      background: #00dbde;
+      color: #0f0c29;
+      box-shadow: 0 0 20px #00dbde;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-content {
+      background: #1e1e2f;
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 30px #00dbde;
+      border: 1px solid rgba(0, 219, 222, 0.3);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .close {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #0099ff;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .close:hover {
+      background: #00dbde;
+    }
+
+    .game-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 1px solid rgba(0, 219, 222, 0.2);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 25px rgba(0, 219, 222, 0.3);
+    }
+
+    .game-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #00dbde;
+    }
+
+    .game-card p {
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      width: 100%;
+    }
+
+    .game-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 219, 222, 0.2);
+    }
+
+    .game-content h2 {
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+      line-height: 1.5;
+    }
+
+    #game-answer {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #00dbde;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #game-result {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+      font-size: 1.1rem;
+    }
+
+    .score-display {
+      margin: 10px 0 20px;
+      font-size: 1.3rem;
+      color: #00dbde;
+      background: rgba(0, 219, 222, 0.1);
+      padding: 10px 20px;
+      border-radius: 25px;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 20px 0;
+      color: #00dbde;
+      font-size: 1.1rem;
+    }
+
+    .arabic-text {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.8rem;
+      direction: rtl;
+      margin-bottom: 20px;
+      line-height: 2;
+      color: #fff;
+    }
+
+    .game-info {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      border-left: 4px solid #0099ff;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons .btn {
+      flex: 0 1 auto;
+      min-width: 180px;
+    }
+
+    .answer-status {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .correct {
+      background-color: rgba(0, 255, 0, 0.1);
+      color: #00ff00;
+      border: 1px solid #00ff00;
+    }
+
+    .incorrect {
+      background-color: rgba(255, 0, 0, 0.1);
+      color: #ff5555;
+      border: 1px solid #ff5555;
+    }
+
+    .hint {
+      background-color: rgba(255, 165, 0, 0.1);
+      color: #ff9900;
+      border: 1px solid #ff9900;
+    }
+
+    .answer-reveal {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: rgba(0, 219, 222, 0.1);
+      color: #00dbde;
+      border: 1px solid #00dbde;
+    }
+
+    .game-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .audio-player {
+      width: 100%;
+      margin: 20px 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+    }
+
+    .scroll-indicator {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0, 219, 222, 0.2);
+      border: 2px solid #00dbde;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .scroll-indicator:hover {
+      background: rgba(0, 219, 222, 0.4);
+      transform: scale(1.1);
+    }
+
+    .scroll-indicator span {
+      color: #00dbde;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .game-list {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .action-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .scroll-container {
+        scroll-snap-type: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 15px;
+      }
+
+      .btn {
+        padding: 14px 20px;
+        font-size: 1rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin: 15px 0 25px;
+      }
+
+      .modal-content {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .game-content {
+        padding: 20px;
+      }
+      
+      .arabic-text {
+        font-size: 1.5rem;
+      }
+      
+      .game-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-container" id="main-scroll">
+    <div class="page" id="menu-page">
+      <h1>HANZ GAME</h1>
+      <button class="btn" onclick="showGames()">Play</button>
+      <button class="btn" onclick="openModal('settings')">Settings</button>
+      <button class="btn" onclick="openModal('about')">About</button>
+      <footer>
+      Created by Hanz
+      </footer>
+    </div>
+
+    <div class="page" id="games-page" style="display: none;">
+      <h1>Pilih Game</h1>
+      <div class="game-list">
+        <div class="game-card">
+          <h3>Tebak Warna</h3>
+          <p>Tebak angka dalam gambar buta warna</p>
+          <button class="btn" onclick="loadGame('tebakwarna')">Mainkan</button>
+        </div>
+        
+        <div class="game-card">
+          <h3>Islamic Quiz</h3>
+          <p>Kuis pengetahuan tentang Islam</p>
+          <button class="btn" onclick="loadGame('islamic')">Mainkan</button>
+        </div>
+        
+        <div class="game-card">
+          <h3>Tebak Surah</h3>
+          <p>Tebak nama surah dari ayat Al-Qur'an</p>
+          <button class="btn" onclick="loadGame('tebaksurah')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Teka Teki</h3>
+          <p>Jawab teka-teki lucu dan menantang</p>
+          <button class="btn" onclick="loadGame('tekateki')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Lirik</h3>
+          <p>Lengkapi lirik lagu yang hilang</p>
+          <button class="btn" onclick="loadGame('tebaklirik')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Asah Otak</h3>
+          <p>Asah otak dengan pertanyaan seru</p>
+          <button class="btn" onclick="loadGame('asahotak')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Siapakah Aku</h3>
+          <p>Tebak benda berdasarkan deskripsi</p>
+          <button class="btn" onclick="loadGame('siapakahaku')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Susun Kata</h3>
+          <p>Susun huruf acak menjadi kata yang benar</p>
+          <button class="btn" onclick="loadGame('susunkata')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Bendera</h3>
+          <p>Tebak nama negara berdasarkan bendera</p>
+          <button class="btn" onclick="loadGame('tebakbendera')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Gambar</h3>
+          <p>Tebak kata berdasarkan gambar</p>
+          <button class="btn" onclick="loadGame('tebakgambar')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Kartun</h3>
+          <p>Tebak nama karakter kartun</p>
+          <button class="btn" onclick="loadGame('tebakkartun')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Kata</h3>
+          <p>Tebak kata berdasarkan petunjuk</p>
+          <button class="btn" onclick="loadGame('tebakkata')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Cak Lontong</h3>
+          <p>Tebak jawaban teka teki Cak Lontong</p>
+          <button class="btn" onclick="loadGame('caklontong')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Family 100</h3>
+          <p>Tebak jawaban yang paling banyak disebut</p>
+          <button class="btn" onclick="loadGame('family100')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Lengkapi Klt</h3>
+          <p>Lengkapi kalimat yang terpotong</p>
+          <button class="btn" onclick="loadGame('lengkapikalimat')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Kimia</h3>
+          <p>Tebak lambang atau nama unsur kimia</p>
+          <button class="btn" onclick="loadGame('tebakkimia')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Game</h3>
+          <p>Tebak nama game dari gambarnya</p>
+          <button class="btn" onclick="loadGame('tebakgame')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Lagu</h3>
+          <p>Tebak judul lagu dari cuplikan musik</p>
+          <button class="btn" onclick="loadGame('tebaklagu')">Mainkan</button>
+        </div>
+        
+        <div class="game-card">
+          <h3>Math Challenge</h3>
+          <p>matematika dengan soal berhitung</p>
+          <button class="btn" onclick="loadGame('maths')">Mainkan</button>
+        </div>
+        <div class="game-card">
+          <h3>Tebak Karakter FF</h3>
+          <p>Tebak nama karakter dari game Free Fire</p>
+          <button class="btn" onclick="loadGame('karakter-freefire')">Mainkan</button>
+        </div>
+      </div>
+      <button class="btn" onclick="backToMenu()" style="margin-top: 30px;">Back to Menu</button>
+    </div>
+
+    <div class="page" id="game-page" style="display: none;">
+      <h1 id="game-title">Game</h1>
+      <div class="score-display">Skor: <span id="score-value">0</span></div>
+      <div class="loading" id="loading">Memuat soal...</div>
+      <div class="game-content" id="game-content">
+        <h2 id="game-question"></h2>
+        <div id="game-options"></div>
+        <input type="text" id="game-answer" placeholder="Ketik jawaban di sini...">
+        <div class="action-buttons">
+          <button class="btn" id="submit-btn" onclick="checkAnswer()">Submit Jawaban</button>
+          <button class="btn" id="surrender-btn" onclick="surrender()">Menyerah</button>
+          <button class="btn" id="next-btn" onclick="nextQuestion()" style="display:none;">Soal Berikutnya</button>
+        </div>
+        <div id="game-result"></div>
+      </div>
+      <button class="btn" onclick="backToGames()" style="margin-top: 30px;">Kembali ke Daftar Game</button>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" id="scrollTop" onclick="scrollToTop()" style="display: none;">
+    <span>↑</span>
+  </div>
+
+  <div class="modal" id="settings">
+    <div class="modal-content">
+      <h2>Settings</h2>
+      <p>Coming soon!</p>
+      <button class="close" onclick="closeModal('settings')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="about">
+    <div class="modal-content">
+      <h2>About</h2>
+      <p>Hanz Game l v1.0 I Game: 20<br>Created by Hanz</p>
+      <button class="close" onclick="closeModal('about')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    let currentGame = '';
+    let currentQuestion = {};
+    let gameScore = 0;
+    let answeredCorrectly = false;
+    let hasSurrendered = false;
+    let audioElement = null;
+    let family100Answers = [];
+
+    function showGames() {
+      document.getElementById('menu-page').style.display = 'none';
+      document.getElementById('games-page').style.display = 'flex';
+      scrollToTop();
+    }
+
+    function backToMenu() {
+      document.getElementById('games-page').style.display = 'none';
+      document.getElementById('game-page').style.display = 'none';
+      document.getElementById('menu-page').style.display = 'flex';
+      scrollToTop();
+    }
+
+    function backToGames() {
+      if (audioElement) {
+        audioElement.pause();
+        audioElement = null;
+      }
+      document.getElementById('game-page').style.display = 'none';
+      document.getElementById('games-page').style.display = 'flex';
+      scrollToTop();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function scrollToTop() {
+      document.getElementById('main-scroll').scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    function handleScroll() {
+      const scrollIndicator = document.getElementById('scrollTop');
+      if (document.getElementById('main-scroll').scrollTop > 300) {
+        scrollIndicator.style.display = 'flex';
+      } else {
+        scrollIndicator.style.display = 'none';
+      }
+    }
+
+    async function loadGame(gameType) {
+      currentGame = gameType;
+      gameScore = 0;
+      answeredCorrectly = false;
+      hasSurrendered = false;
+      family100Answers = [];
+      updateScoreDisplay();
+      
+      const gameTitles = {
+        'tebakwarna': 'Tebak Warna',
+        'islamic': 'Islamic Quiz',
+        'tebaksurah': 'Tebak Surah',
+        'tekateki': 'Teka Teki',
+        'tebaklirik': 'Tebak Lirik',
+        'asahotak': 'Asah Otak',
+        'siapakahaku': 'Siapakah Aku',
+        'susunkata': 'Susun Kata',
+        'tebakbendera': 'Tebak Bendera',
+        'tebakgambar': 'Tebak Gambar',
+        'tebakkartun': 'Tebak Kartun',
+        'tebakkata': 'Tebak Kata',
+        'caklontong': 'Cak Lontong',
+        'family100': 'Family 100',
+        'lengkapikalimat': 'Lengkapi Kalimat',
+        'tebakkimia': 'Tebak Kimia',
+        'tebakgame': 'Tebak Game',
+        'tebaklagu': 'Tebak Lagu',
+        'maths': 'Math Challenge',
+        'karakter-freefire': 'Tebak Karakter FF'
+      };
+      
+      document.getElementById('game-title').textContent = gameTitles[gameType] || 'Game';
+      
+      document.getElementById('games-page').style.display = 'none';
+      document.getElementById('game-page').style.display = 'flex';
+      scrollToTop();
+      
+      await fetchQuestion();
+    }
+
+    async function fetchQuestion() {
+      try {
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('game-content').style.display = 'none';
+        
+        document.getElementById('submit-btn').style.display = 'block';
+        document.getElementById('surrender-btn').style.display = 'block';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('game-answer').disabled = false;
+        document.getElementById('game-answer').value = '';
+        document.getElementById('game-result').innerHTML = '';
+        
+        if (audioElement) {
+          audioElement.pause();
+          audioElement = null;
+        }
+        
+        answeredCorrectly = false;
+        hasSurrendered = false;
+        family100Answers = [];
+        
+        let apiUrl = '';
+        
+        if (currentGame === 'islamic') {
+          apiUrl = 'https://api.elrayyxml.web.id/api/games/islamic';
+        } else if (currentGame === 'tebaksurah' || currentGame === 'tekateki' || currentGame === 'tebaklirik') {
+          apiUrl = `https://zelapioffciall.koyeb.app/games/${currentGame}`;
+        } else if (currentGame === 'maths') {
+          apiUrl = 'https://api.xyro.site/games/maths?level=1';
+        } else {
+          apiUrl = `https://api.xyro.site/games/${currentGame}`;
+        }
+        
+        const response = await fetch(apiUrl);
+        
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        
+        const data = await response.json();
+        
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('game-content').style.display = 'block';
+        
+        if (currentGame === 'islamic') {
+          if (data && data.result) {
+            currentQuestion = data.result;
+          } else {
+            throw new Error('Invalid data format');
+          }
+        } else if (currentGame === 'tebaksurah' || currentGame === 'tekateki' || currentGame === 'tebaklirik') {
+          if (data && data.result) {
+            currentQuestion = data.result;
+          } else {
+            throw new Error('Invalid data format');
+          }
+        } else {
+          if (data && data.data) {
+            currentQuestion = data.data;
+          } else {
+            throw new Error('Invalid data format');
+          }
+        }
+        
+        displayQuestion();
+      } catch (error) {
+        console.error('Error fetching question:', error);
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('game-content').style.display = 'block';
+        document.getElementById('game-question').textContent = 'Gagal memuat soal. Silakan coba lagi.';
+      }
+    }
+
+    function displayQuestion() {
+      const questionElement = document.getElementById('game-question');
+      const optionsElement = document.getElementById('game-options');
+      const answerElement = document.getElementById('game-answer');
+      const resultElement = document.getElementById('game-result');
+      
+      questionElement.innerHTML = '';
+      optionsElement.innerHTML = '';
+      answerElement.value = '';
+      resultElement.innerHTML = '';
+      
+      if (currentGame === 'tebakwarna') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.image || '';
+        imgElement.alt = 'Tes buta warna';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak angka yang tersembunyi dalam gambar tes buta warna di atas</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'islamic') {
+        questionElement.textContent = currentQuestion.soal || 'Pertanyaan tidak tersedia';
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Jawab pertanyaan tentang Islam</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebaksurah') {
+        const arabicElement = document.createElement('div');
+        arabicElement.className = 'arabic-text';
+        arabicElement.textContent = currentQuestion.ayat || 'Ayat tidak tersedia';
+        questionElement.appendChild(arabicElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `
+          <p><strong>Petunjuk:</strong> Tebak nama surah dari ayat di atas</p>
+          <p><strong>Juz:</strong> ${currentQuestion.juz || 'Tidak diketahui'}</p>
+        `;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tekateki') {
+        questionElement.textContent = currentQuestion.soal || 'Pertanyaan tidak tersedia';
+        
+      } else if (currentGame === 'tebaklirik') {
+        questionElement.textContent = currentQuestion.soal || 'Lirik tidak tersedia';
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Lengkapi lirik lagu yang hilang</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'asahotak') {
+        questionElement.textContent = currentQuestion.soal || 'Pertanyaan tidak tersedia';
+        
+      } else if (currentGame === 'siapakahaku') {
+        questionElement.textContent = currentQuestion.soal || 'Deskripsi tidak tersedia';
+        
+      } else if (currentGame === 'susunkata') {
+        questionElement.textContent = `Susun huruf-huruf ini menjadi kata: ${currentQuestion.soal || 'Huruf tidak tersedia'}`;
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Tipe:</strong> ${currentQuestion.tipe || 'Tidak diketahui'}</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakbendera') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.img || '';
+        imgElement.alt = 'Bendera negara';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak nama negara dari bendera ini</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakgambar') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.img || '';
+        imgElement.alt = 'Gambar tebak-tebakan';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak kata berdasarkan gambar di atas</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakkartun') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.img || '';
+        imgElement.alt = 'Karakter kartun';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak nama karakter kartun ini</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakkata') {
+        questionElement.textContent = `Tebak kata berdasarkan petunjuk: ${currentQuestion.soal || 'Petunjuk tidak tersedia'}`;
+        
+      } else if (currentGame === 'caklontong') {
+        questionElement.textContent = currentQuestion.soal || 'Pertanyaan tidak tersedia';
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak jawaban teka-teki Cak Lontong</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'family100') {
+        questionElement.textContent = currentQuestion.soal || 'Pertanyaan tidak tersedia';
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak ${currentQuestion.jawaban.length} jawaban yang paling banyak disebut (pisahkan dengan koma)</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'lengkapikalimat') {
+        questionElement.textContent = currentQuestion.pertanyaan || 'Pertanyaan tidak tersedia';
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Lengkapi kalimat/peribahasa yang terpotong</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakkimia') {
+        questionElement.textContent = `Tebak ${currentQuestion.lambang ? 'nama unsur' : 'lambang unsur'} kimia: ${currentQuestion.lambang || currentQuestion.unsur || 'Data tidak tersedia'}`;
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> ${currentQuestion.lambang ? 'Tebak nama unsur kimia dari lambang ini' : 'Tebak lambang unsur kimia dari nama ini'}</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebakgame') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.img || '';
+        imgElement.alt = 'Game';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak nama game dari gambar ini</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'tebaklagu') {
+        audioElement = document.createElement('audio');
+        audioElement.className = 'audio-player';
+        audioElement.controls = true;
+        audioElement.src = currentQuestion.lagu || '';
+        audioElement.preload = 'metadata';
+        
+        questionElement.appendChild(audioElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Dengarkan cuplikan lagu dan tebak judulnya. Artis: ${currentQuestion.artis || 'Tidak diketahui'}</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'maths') {
+        questionElement.textContent = `Selesaikan soal matematika: ${currentQuestion.str || 'Soal tidak tersedia'}`;
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Mode:</strong> ${currentQuestion.mode || 'Tidak diketahui'}</p>`;
+        questionElement.appendChild(infoElement);
+        
+      } else if (currentGame === 'karakter-freefire') {
+        const imgElement = document.createElement('img');
+        imgElement.className = 'game-image';
+        imgElement.src = currentQuestion.gambar || '';
+        imgElement.alt = 'Karakter Free Fire';
+        questionElement.appendChild(imgElement);
+        
+        const infoElement = document.createElement('div');
+        infoElement.className = 'game-info';
+        infoElement.innerHTML = `<p><strong>Petunjuk:</strong> Tebak nama karakter Free Fire dari gambar ini</p>`;
+        questionElement.appendChild(infoElement);
+      }
+    }
+
+    function checkAnswer() {
+      if (answeredCorrectly || hasSurrendered) return;
+      
+      const userAnswer = document.getElementById('game-answer').value.trim();
+      let correctAnswer = '';
+      const resultElement = document.getElementById('game-result');
+      
+      if (currentGame === 'tebakwarna') {
+        correctAnswer = currentQuestion.correct.toLowerCase();
+      } else if (currentGame === 'islamic') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'tebaksurah') {
+        correctAnswer = currentQuestion.surah.toLowerCase();
+      } else if (currentGame === 'tekateki' || currentGame === 'tebaklirik') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'asahotak' || currentGame === 'siapakahaku' || 
+                 currentGame === 'tebakgambar' || currentGame === 'tebakkata') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'susunkata') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'tebakbendera') {
+        correctAnswer = currentQuestion.name.toLowerCase();
+      } else if (currentGame === 'tebakkartun') {
+        correctAnswer = currentQuestion.name.toLowerCase();
+      } else if (currentGame === 'caklontong') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'family100') {
+        correctAnswer = currentQuestion.jawaban.map(ans => ans.toLowerCase());
+      } else if (currentGame === 'lengkapikalimat') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'tebakkimia') {
+        if (currentQuestion.lambang) {
+          correctAnswer = currentQuestion.unsur.toLowerCase();
+        } else {
+          correctAnswer = currentQuestion.lambang.toLowerCase();
+        }
+      } else if (currentGame === 'tebakgame') {
+        correctAnswer = currentQuestion.jawaban.toLowerCase();
+      } else if (currentGame === 'tebaklagu') {
+        correctAnswer = currentQuestion.judul.toLowerCase();
+      } else if (currentGame === 'maths') {
+        correctAnswer = currentQuestion.result.toString().toLowerCase();
+      } else if (currentGame === 'karakter-freefire') {
+        correctAnswer = currentQuestion.name.toLowerCase();
+      }
+      
+      if (!userAnswer) {
+        resultElement.innerHTML = '<div class="answer-status hint">Silakan masukkan jawaban terlebih dahulu!</div>';
+        return;
+      }
+      
+      let isCorrect = false;
+      
+      if (currentGame === 'family100') {
+        const userAnswers = userAnswer.split(',').map(ans => ans.trim().toLowerCase());
+        const correctAnswers = correctAnswer;
+        
+        if (userAnswers.length === correctAnswers.length) {
+          const correctCount = userAnswers.filter(ans => correctAnswers.includes(ans)).length;
+          isCorrect = correctCount === correctAnswers.length;
+          
+          if (isCorrect) {
+            family100Answers = userAnswers;
+          } else {
+            resultElement.innerHTML = `<div class="answer-status incorrect">Jawaban salah! Anda menjawab ${correctCount} dari ${correctAnswers.length} dengan benar.</div>`;
+            return;
+          }
+        } else {
+          resultElement.innerHTML = `<div class="answer-status incorrect">Jumlah jawaban tidak sesuai. Harus ada ${correctAnswers.length} jawaban.</div>`;
+          return;
+        }
+      } else if (Array.isArray(correctAnswer)) {
+        isCorrect = correctAnswer.includes(userAnswer.toLowerCase());
+      } else {
+        isCorrect = userAnswer.toLowerCase() === correctAnswer;
+      }
+      
+      if (isCorrect) {
+        resultElement.innerHTML = '<div class="answer-status correct">Jawaban Benar!</div>';
+        gameScore++;
+        updateScoreDisplay();
+        answeredCorrectly = true;
+        
+        document.getElementById('submit-btn').style.display = 'none';
+        document.getElementById('surrender-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'block';
+        document.getElementById('game-answer').disabled = true;
+      } else {
+        resultElement.innerHTML = '<div class="answer-status incorrect">Jawaban Salah! Coba lagi atau menyerah untuk melihat jawaban.</div>';
+      }
+    }
+
+    function surrender() {
+      if (answeredCorrectly || hasSurrendered) return;
+      
+      let correctAnswer = '';
+      const resultElement = document.getElementById('game-result');
+      
+      if (currentGame === 'tebakwarna') {
+        correctAnswer = currentQuestion.correct;
+      } else if (currentGame === 'islamic') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'tebaksurah') {
+        correctAnswer = currentQuestion.surah;
+      } else if (currentGame === 'tekateki' || currentGame === 'tebaklirik') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'asahotak' || currentGame === 'siapakahaku' || 
+                 currentGame === 'tebakgambar' || currentGame === 'tebakkata') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'susunkata') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'tebakbendera') {
+        correctAnswer = currentQuestion.name;
+      } else if (currentGame === 'tebakkartun') {
+        correctAnswer = currentQuestion.name;
+      } else if (currentGame === 'caklontong') {
+        correctAnswer = `${currentQuestion.jawaban}${currentQuestion.deskripsi ? ` - ${currentQuestion.deskripsi}` : ''}`;
+      } else if (currentGame === 'family100') {
+        correctAnswer = currentQuestion.jawaban.join(', ');
+      } else if (currentGame === 'lengkapikalimat') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'tebakkimia') {
+        if (currentQuestion.lambang) {
+          correctAnswer = currentQuestion.unsur;
+        } else {
+          correctAnswer = currentQuestion.lambang;
+        }
+      } else if (currentGame === 'tebakgame') {
+        correctAnswer = currentQuestion.jawaban;
+      } else if (currentGame === 'tebaklagu') {
+        correctAnswer = `${currentQuestion.judul} - ${currentQuestion.artis}`;
+      } else if (currentGame === 'maths') {
+        correctAnswer = currentQuestion.result;
+      } else if (currentGame === 'karakter-freefire') {
+        correctAnswer = currentQuestion.name;
+      }
+      
+      resultElement.innerHTML = `
+        <div class="answer-status incorrect">Anda menyerah!</div>
+        <div class="answer-reveal">Jawaban yang benar: <strong>${correctAnswer}</strong></div>
+      `;
+      
+      hasSurrendered = true;
+      
+      document.getElementById('submit-btn').style.display = 'none';
+      document.getElementById('surrender-btn').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'block';
+      document.getElementById('game-answer').disabled = true;
+    }
+
+    function nextQuestion() {
+      fetchQuestion();
+    }
+    
+    function updateScoreDisplay() {
+      document.getElementById('score-value').textContent = gameScore;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('menu-page').style.display = 'flex';
+      document.getElementById('games-page').style.display = 'none';
+      document.getElementById('game-page').style.display = 'none';
+      
+      document.getElementById('main-scroll').addEventListener('scroll', handleScroll);
+    });
+  </script>
+</body>
+</html>
